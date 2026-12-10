@@ -1,0 +1,30 @@
+
+title: Successful SSH login after brute force
+id: c3f3c2d4-0003-4c1a-9e1b-5a1d2c3b4e03
+status: experimental
+description: Detects a successful external SSH login from an IP after at least five failed SSH login attempts from the same IP within five minutes.
+author: Sembaruthi SOC trainee
+date: 2026-11-20
+
+logsource:
+  product: linux
+  service: sshd
+
+detection:
+  selection_failed:
+    process: sshd
+    event: failed
+  selection_success:
+    process: sshd
+    event: accepted
+  timeframe: 5m
+  condition: selection_failed | count() by ip >= 5 AND selection_success
+
+falsepositives:
+  - A legitimate user successfully logging in after repeatedly entering an incorrect password.
+
+level: critical
+
+tags:
+  - attack.credential_access
+  - attack.t1078
