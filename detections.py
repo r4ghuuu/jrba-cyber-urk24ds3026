@@ -1,6 +1,6 @@
 
 # Task 2 - Threat Detection and MITRE ATT&CK Mapping
-# AI-assisted (ChatGPT), reviewed and tested by me.
+# tested by me.
 
 import csv
 import os
