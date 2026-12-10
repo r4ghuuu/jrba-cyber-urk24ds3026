@@ -1,4 +1,3 @@
-
 # Task 2 - Threat Detection and MITRE ATT&CK Mapping
 # tested by me.
 
