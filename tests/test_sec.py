@@ -49,3 +49,7 @@ def test_cvss_roundup_always_rounds_up():
     assert sec_utils.roundup(4.02) == 4.1
     assert sec_utils.roundup(7.51) == 7.6
     assert sec_utils.roundup(4.0) == 4.0
+
+
+def test_cvss_severity_nine_is_critical():
+    assert sec_utils.cvss_severity(9.0) == "Critical"
