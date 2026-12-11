@@ -53,3 +53,33 @@
 ## Student Responsibility
 
 AI was used as an assistance tool for learning, coding guidance, debugging, and documentation. I reviewed the generated material, executed the code locally, checked the outputs, and made decisions based on the assessment data. I remain responsible for the submitted implementation and report.
+## Task 3 – Phishing Analysis and Vulnerability Risk Assessment
+
+**AI Tool:** ChatGPT
+
+**Purpose:**
+- Understand phishing email analysis requirements.
+- Implement email authentication, sender-domain, URL and attachment analysis.
+- Understand brand lookalike detection and phishing risk scoring.
+- Implement CVSS 3.1 scoring and SSH/Nginx configuration audits.
+
+**AI assistance used:**
+- Guidance for parsing email headers, extracting URLs, checking link mismatches and identifying attachments.
+- Help implementing phishing scoring, verdict classification and IOC CSV generation.
+- Guidance for CVSS 3.1 formulas, vector validation and vulnerability risk-register generation.
+- Debugging guidance for the `defang()` and `roundup()` helper functions.
+- Assistance preparing the phishing and vulnerability sections of the incident report.
+
+**What I kept:**
+- Reviewed email-analysis and vulnerability-assessment implementations.
+- Phishing verdicts and IOC extraction logic.
+- CVSS calculations and configuration audit findings.
+- Remediation recommendations and incident-report explanations.
+
+**My review and decisions:**
+- Ran `python -m py_compile triage.py detections.py phishing.py vulnreview.py sec_utils.py`.
+- Executed `python phishing.py` and verified all four expected email verdicts and nine IOC records.
+- Executed `python vulnreview.py` and verified 12 findings and their severity distribution.
+- Tested URL/IP defanging and CVSS roundup edge cases.
+- Ran `python -m pytest -v`; all 18 available automated tests passed.
+- Reviewed the generated CSV files and incident-report content.

@@ -22,11 +22,9 @@ def is_private_ip(ip):
     a, b, _, _ = (int(x) for x in ip.split("."))
     return ip.startswith("10") or (a == 172 and 16 <= b <= 31) or (a == 192 and b == 168)
 
-
 def defang(text):
-    """Make a URL, domain or IP safe to paste in a report: 'http' -> 'hxxp' and every '.' -> '[.]'.
-    'http://a.b.example/x' -> 'hxxp://a[.]b[.]example/x'."""
-    return text.replace("http", "hxxp").replace(".", "[.]", 1)
+    """Make a URL, domain or IP safe to paste in a report."""
+    return text.replace("http", "hxxp").replace(".", "[.]")
 
 
 def url_domain(url):
@@ -64,10 +62,8 @@ def sha256_hex(data):
 
 
 def roundup(x):
-    """CVSS v3.1 Roundup: the smallest number with 1 decimal that is >= x.
-    4.02 -> 4.1, 4.0 -> 4.0, 7.51 -> 7.6. Uses whole-number maths, so a floating-point
-    result such as 4.000000001 gives 4.0."""
-    return round(x, 1)
+    """CVSS v3.1 Roundup: smallest one-decimal number >= x."""
+    return math.ceil(x * 10 - 1e-7) / 10
 
 
 def cvss_severity(score):

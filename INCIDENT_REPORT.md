@@ -118,3 +118,75 @@ Remove unauthorized accounts after preserving evidence. Review SSH keys, cron jo
 ## Lessons learned
 
 Enable multi-factor authentication, restrict SSH access, and use strong unique passwords. Alert on repeated login failures followed by successful logins. Review privileged account creation, password changes and server configurations regularly. Keep systems patched and monitor logs continuously.
+
+# 5. Phishing Email Analysis and CVSS Vulnerability Risk Assessment
+
+## 5.1 Phishing Email Analysis
+
+Four emails were analysed using SPF, DKIM, DMARC, sender-domain checks, URL inspection, attachment hashes and phishing indicators.
+
+| Email | Verdict | Two strongest reasons |
+|---|---|---|
+| mail1.eml | Phishing (20) | SPF and DMARC failed; visible link domain differs from destination. |
+| mail2.eml | Clean (0) | SPF, DKIM and DMARC passed; no suspicious indicators were detected. |
+| mail3.eml | Suspicious (4) | SPF softfail; unencrypted HTTP link and prize-related subject. |
+| mail4.eml | Phishing (6) | Sender domain is a brand lookalike; body requests a financial transfer or gift card. |
+
+### Why mail4 is phishing even though authentication passes
+
+Mail4 passed SPF, DKIM and DMARC. These checks indicate that the email passed the configured sender-authentication policies. They do not prove that the sender is a genuine employee or that the message is safe.
+
+The sender address uses `sembaruthl.example`, which resembles the trusted `sembaruthi` brand but substitutes the final character. Its subject asks for confidential payment today, and its body requests a financial action. These are strong social-engineering indicators. Therefore, mail4 is classified as phishing despite passing all three authentication checks.
+
+### Relationship between mail1 and the server compromise
+
+Mail1's originating IP is `203.0.113.45`. The authentication logs also show 41 failed SSH attempts from this same IP, followed by successful access to the `backup` account. A `support` account was then created and used successfully.
+
+This shared IP is a significant correlation between the phishing evidence and the server intrusion. However, the available evidence does not prove that the email attachment was opened or that the email directly caused the SSH compromise. Further investigation of endpoint activity, attachment execution and authentication records is required.
+
+### Staff awareness tips
+
+1. Verify unusual payment requests through a known telephone number or a separate trusted communication channel.
+2. Inspect sender addresses and link destinations carefully, even when an email passes SPF, DKIM and DMARC.
+3. Do not open unexpected HTML or executable attachments; report suspicious messages to the IT/security team.
+
+## 5.2 Indicators of Compromise
+
+The phishing analysis generated 9 IOC records in `out/iocs.csv`. These include the originating IP, suspicious sender/link domains, URLs and attachment hashes from emails classified as phishing.
+
+The attachment SHA-256 hash provides a repeatable identifier that can be used for safe searching across endpoint and email-security logs.
+
+## 5.3 CVSS 3.1 Vulnerability Risk Assessment
+
+The SSH and Nginx configurations and the two application behaviours were assessed using CVSS 3.1 base-score calculations.
+
+### Top five risks
+
+| ID | Finding | CVSS | Severity | Recommended remediation |
+|---|---|---:|---|---|
+| APP-2 | SQL text in `/product?id=` causes HTTP 500 | 9.8 | Critical | Use parameterised SQL queries and validate product IDs as numbers. |
+| SSH-2 | Password authentication enabled | 9.1 | Critical | Disable password authentication and use SSH keys only. |
+| SSH-1 | Root login permitted | 8.1 | High | Set `PermitRootLogin no`. |
+| WEB-1 | Nginx directory listing enabled | 7.5 | High | Disable autoindex, especially in backup directories. |
+| WEB-3 | No login rate-limiting directive | 6.5 | Medium | Configure rate limiting on `/api/login`. |
+
+
+
+Other findings include missing SSH account restrictions, X11 forwarding, outdated TLS protocols, exposed server version information, missing HSTS and reflected XSS behaviour in the search endpoint.
+
+### Two priority fixes for preventing the observed SSH compromise
+
+1. **Disable SSH password authentication:** Set `PasswordAuthentication no` and require key-based authentication. This directly addresses the password-guessing method seen in the logs.
+2. **Restrict SSH account access:** Set `PermitRootLogin no` and configure `AllowUsers` with only authorised administrator accounts. This reduces the accounts an external attacker can target.
+
+These controls would substantially reduce the observed SSH attack path. They cannot guarantee prevention of every possible compromise, particularly if authorised SSH keys are stolen.
+
+The SQL injection and XSS findings also require urgent remediation, but they are separate web-application risks; the available evidence does not establish that they caused the SSH intrusion.
+
+## 5.4 Overall Risk and Response Priorities
+
+The assessment identifies both an apparent server compromise and multiple weaknesses in the web and SSH configurations.
+
+Immediate priorities are to preserve evidence, investigate the `backup` and `support` accounts, rotate potentially exposed credentials, restrict external SSH access, and remediate the critical SQL injection and authentication weaknesses. The phishing emails should be quarantined and affected staff informed.
+
+All findings should be retested after remediation. The incident response team should also review endpoint telemetry and email gateway records to determine whether either phishing attachment was opened or executed.
