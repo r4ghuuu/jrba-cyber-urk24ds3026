@@ -39,3 +39,7 @@ def test_parse_syslog_single_digit_day():
 
 def test_is_private_ip_rejects_100_64_range():
     assert sec_utils.is_private_ip("100.64.0.1") is False
+
+
+def test_shannon_entropy_uses_log2():
+    assert sec_utils.shannon_entropy("abcd") == 2.0
