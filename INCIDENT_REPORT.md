@@ -1,11 +1,11 @@
-
+﻿
 # Incident Report: Sembaruthi Pharmacy (pharm-web01)
 
 To: Arul Selvam
 
 ## Summary
 
-On 17–18 November 2026 (IST), 203[.]0[.]113[.]77 probed the web shop using sensitive-file discovery, SQL injection-style, path traversal and XSS-style requests. IP 203[.]0[.]113[.]45 made 41 failed SSH login attempts before successfully logging in as `backup`. A `support` account was subsequently created, its password was changed, and a login using that account was accepted. This indicates a likely server compromise requiring urgent investigation.
+On 17â€“18 November 2026 (IST), 203[.]0[.]113[.]77 probed the web shop using sensitive-file discovery, SQL injection-style, path traversal and XSS-style requests. IP 203[.]0[.]113[.]45 made 41 failed SSH login attempts before successfully logging in as `backup`. A `support` account was subsequently created, its password was changed, and a login using that account was accepted. This indicates a likely server compromise requiring urgent investigation.
 
 ## Timeline
 
@@ -25,7 +25,7 @@ On 17–18 November 2026 (IST), 203[.]0[.]113[.]77 probed the web shop using sen
 
 The final Nginx restart row is not confirmed as part of the attack. It has no attacker IP and occurred several hours after the last suspicious login, so it may be routine administrator maintenance. Verify with the administrator.
 
-### IP Address Analysis – Top 5 Failed Login Sources
+### IP Address Analysis â€“ Top 5 Failed Login Sources
 
 | IP Address | Classification | Possible Activity | Recommended Action |
 |---|---|---|---|
@@ -78,7 +78,7 @@ Threshold 10 provided the best balance in this synthetic dataset, detecting both
 
 **Evasion / Blind Spot:** An attacker could distribute login attempts across multiple IP addresses or keep attempts below the configured threshold. Such low-and-slow activity may avoid detection by a rule that groups failures by a single IP. Monitoring account-level activity and using additional correlation rules can help reduce this blind spot.
 
-### 4. Credential Stuffing – Successful Logins and Response
+### 4. Credential Stuffing â€“ Successful Logins and Response
 
 The credential-stuffing detection identified 12 IP addresses. Evaluation against the supplied ground truth produced precision 1.00 and recall 1.00.
 
@@ -190,3 +190,10 @@ The assessment identifies both an apparent server compromise and multiple weakne
 Immediate priorities are to preserve evidence, investigate the `backup` and `support` accounts, rotate potentially exposed credentials, restrict external SSH access, and remediate the critical SQL injection and authentication weaknesses. The phishing emails should be quarantined and affected staff informed.
 
 All findings should be retested after remediation. The incident response team should also review endpoint telemetry and email gateway records to determine whether either phishing attachment was opened or executed.
+
+## 5.5 Security Helper Bug Fixes and Testing
+
+Six bugs in `sec_utils.py` were identified and fixed. The hardest bug was CVSS v3.1 Roundup: Python's normal `round()` does not follow the required always-round-up rule. I found it by testing boundary values such as 4.02 and 7.51, then verified the corrected implementation with pytest.
+
+The complete project test suite passed all 28 tests locally. GitHub Actions CI verification and its successful-run screenshot will be added after pushing the workflow to GitHub.
+

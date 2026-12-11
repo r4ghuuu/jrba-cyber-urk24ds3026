@@ -83,3 +83,19 @@ AI was used as an assistance tool for learning, coding guidance, debugging, and 
 - Tested URL/IP defanging and CVSS roundup edge cases.
 - Ran `python -m pytest -v`; all 18 available automated tests passed.
 - Reviewed the generated CSV files and incident-report content.
+
+## Task 4 – Security Helper Bug Analysis
+
+AI assistance:
+- Helped identify and explain the six bugs in `sec_utils.py`.
+- Suggested fixes for syslog timestamp parsing, RFC1918 IP validation, URL defanging, Shannon entropy, CVSS Roundup, and CVSS severity boundaries.
+- Suggested regression tests, including invalid IP input using `pytest.raises`.
+- Helped prepare the GitHub Actions workflow and bug analysis documentation.
+
+My verification:
+- Ran the regression tests and checked the fixes.
+- Ran the complete test suite locally: 29 tests passed.
+- Reviewed the report and bug documentation.
+- The GitHub Actions result will be verified after pushing the changes.
+
+AI assistance was used for debugging ideas, code suggestions, and test guidance. I ran the commands and verified the results myself.

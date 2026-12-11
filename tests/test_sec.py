@@ -53,3 +53,8 @@ def test_cvss_roundup_always_rounds_up():
 
 def test_cvss_severity_nine_is_critical():
     assert sec_utils.cvss_severity(9.0) == "Critical"
+
+
+def test_is_private_ip_rejects_invalid_input():
+    with pytest.raises(ValueError):
+        sec_utils.is_private_ip("not-an-ip")
