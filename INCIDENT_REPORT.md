@@ -197,3 +197,7 @@ Six bugs in `sec_utils.py` were identified and fixed. The hardest bug was CVSS v
 
 The complete project test suite passed all 28 tests locally. GitHub Actions CI verification and its successful-run screenshot will be added after pushing the workflow to GitHub.
 
+
+### GitHub Actions CI Evidence
+
+![GitHub Actions successful test run](screenshots/github-actions-green.png)
