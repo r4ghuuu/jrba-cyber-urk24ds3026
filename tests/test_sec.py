@@ -43,3 +43,9 @@ def test_is_private_ip_rejects_100_64_range():
 
 def test_shannon_entropy_uses_log2():
     assert sec_utils.shannon_entropy("abcd") == 2.0
+
+
+def test_cvss_roundup_always_rounds_up():
+    assert sec_utils.roundup(4.02) == 4.1
+    assert sec_utils.roundup(7.51) == 7.6
+    assert sec_utils.roundup(4.0) == 4.0
